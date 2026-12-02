@@ -518,6 +518,19 @@ a:hover {
   min-height: 6rem;
 }
 
+/* Embedded video (Google Drive preview player) */
+.video {
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 /* ---------- Draft notes (delete each one when its section is written) ---------- */
 
 .draft {

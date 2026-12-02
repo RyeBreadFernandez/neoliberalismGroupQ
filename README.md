@@ -18,6 +18,7 @@ python3 -m http.server
 | History | `history.html` | Mia, Evan |
 | Key figures | `figures.html` | Shruti, Markus, Lucas H. |
 | Timeline | `timeline.html` | Harrison, Lucas N. |
+| Global movement | `global.html` | To confirm |
 | Neoliberalism | `neoliberalism.html` | Reena, Nitika |
 | Impact | `impact.html` | Brooke, Angela |
 | Interviews | `interviews.html` | Interview groups 1 and 2 |
