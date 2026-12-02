@@ -119,13 +119,37 @@ a:hover {
 
 /* ---------- Site header ---------- */
 
+/* The header stays pinned to the top while the page scrolls. */
+html {
+  scroll-padding-top: 5.5rem; /* keeps #anchor targets clear of the pinned header */
+}
+
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding: 1.1rem var(--gutter) 0.9rem;
+}
+
+/* Once the page has scrolled, a soft shadow separates the header from the cardboard below.
+   Browsers without scroll-driven animations simply skip the shadow. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 4rem;
+  }
+
+  @keyframes header-lift {
+    to {
+      box-shadow: 0 1px 0 rgb(28 33 48 / 0.18), 0 6px 18px rgb(28 33 48 / 0.14);
+    }
+  }
 }
 
 .brand {
@@ -155,6 +179,7 @@ a:hover {
   font-size: 1.2rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap; /* keeps two-word labels like "Key figures" on one line */
 }
 
 .site-nav a:hover {
@@ -164,6 +189,38 @@ a:hover {
 
 .site-nav a[aria-current="page"] {
   box-shadow: inset 0 -0.4em 0 var(--hivis);
+}
+
+/* On narrower screens the nav sits on one row that scrolls sideways,
+   so the pinned header stays short instead of wrapping onto several lines. */
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  .site-header {
+    padding-bottom: 0.5rem;
+  }
+
+  .site-nav {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    width: calc(100% + 2 * var(--gutter));
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav ul {
+    flex-wrap: nowrap;
+  }
+
+  .site-nav li:last-child {
+    padding-right: var(--gutter);
+  }
 }
 
 @media (max-width: 640px) {
